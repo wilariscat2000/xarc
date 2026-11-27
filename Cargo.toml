@@ -1,0 +1,17 @@
+[package]
+name = "xarc"
+version = "0.1.1"
+edition = "2021"
+description = "A fast, compact experimental archive format"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+zstd = "0.13"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
